@@ -46,11 +46,12 @@ Singleton {
     readonly property int fontSize:   13
 
     // bar geometry
-    readonly property int barHeight:    40
-    readonly property int barMargin:    8
-    readonly property int barRadius:    12
-    readonly property int pillHeight:   30
-    readonly property int pillRadius:   10
+    readonly property int barHeight:    30
+    readonly property int barMargin:    0
+    readonly property int barRadius:    0
+    readonly property int pillHeight:   barHeight
+    readonly property int pillRadius:   0
+    readonly property int popupRadius:  10
     readonly property int pillPadding:  10
     readonly property int sectionGap:   8
 

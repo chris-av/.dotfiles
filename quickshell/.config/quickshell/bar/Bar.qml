@@ -21,18 +21,17 @@ Scope {
             WlrLayershell.namespace: "quickshell-topbar"
             WlrLayershell.layer: WlrLayer.Top
             anchors { top: true; left: true; right: true }
-            margins { top: Theme.barMargin; left: Theme.barMargin; right: Theme.barMargin }
             implicitHeight: Theme.barHeight
             color: "transparent"
 
             Rectangle {
                 anchors.fill: parent
                 radius: Theme.barRadius
-                color: "transparent"   // only the pills have a background
+                color: Theme.bg
 
                 // ── left ──
                 Row {
-                    anchors { left: parent.left; leftMargin: 5; verticalCenter: parent.verticalCenter }
+                    anchors { left: parent.left; leftMargin: 0; verticalCenter: parent.verticalCenter }
                     spacing: Theme.sectionGap
 
                     Clock {}
@@ -49,7 +48,7 @@ Scope {
 
                 // ── right ──
                 Row {
-                    anchors { right: parent.right; rightMargin: 5; verticalCenter: parent.verticalCenter }
+                    anchors { right: parent.right; rightMargin: 0; verticalCenter: parent.verticalCenter }
                     spacing: Theme.sectionGap
 
                     Recorder {}

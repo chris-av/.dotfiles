@@ -35,10 +35,10 @@ Item {
         bottomLeftRadius:  root.roundLeft  ? Theme.pillRadius : 0
         topRightRadius:    root.roundRight ? Theme.pillRadius : 0
         bottomRightRadius: root.roundRight ? Theme.pillRadius : 0
-        color: !root.interactive ? Theme.surface
+        color: !root.interactive ? "transparent"
              : mouse.pressed      ? Theme.highlight
              : mouse.containsMouse ? Theme.overlay
-             : Theme.surface
+             : "transparent"
         Behavior on color { ColorAnimation { duration: 150 } }
     }
 

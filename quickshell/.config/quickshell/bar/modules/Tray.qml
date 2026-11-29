@@ -18,7 +18,7 @@ Rectangle {
     implicitWidth: row.implicitWidth + Theme.pillPadding * 2
     implicitHeight: Theme.pillHeight
     radius: Theme.pillRadius
-    color: Theme.surface
+    color: "transparent"
 
     Row {
         id: row

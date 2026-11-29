@@ -19,11 +19,11 @@ Item {
     readonly property bool occupied: (ws?.toplevels.values.length ?? 0) > 0
 
     implicitWidth: 34
-    implicitHeight: Theme.pillHeight - 6
+    implicitHeight: Theme.pillHeight
 
     Rectangle {
         anchors.fill: parent
-        radius: Theme.pillRadius - 2
+        radius: 0
         color: root.focused ? Theme.rose
              : root.urgent  ? Theme.gold
              : mouse.containsMouse ? Theme.highlight

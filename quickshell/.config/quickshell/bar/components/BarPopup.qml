@@ -35,7 +35,7 @@ PopupWindow {
     Rectangle {
         anchors.fill: parent
         color: Theme.bg
-        radius: Theme.pillRadius
+        radius: Theme.popupRadius
         border.width: 1
         border.color: Theme.highlight
 
