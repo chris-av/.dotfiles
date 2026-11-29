@@ -12,7 +12,7 @@ tmux set-option -g pane-active-border-style "fg=${pane_active_border_fg}"
 tmux set-option -g pane-border-style "fg=${pane_border_fg}"
 
 # message styling
-tmux set-option -g message-style "fg=${message_style_fg},bg=${message_style_bg}"
+tmux set-option -g message-style "fg=${message_style_fg},bg=${message_style_bg},fill=${message_style_bg},align=left,width=50%"
 
 # status bar
 tmux set-option -g status-style "fg=${status_style_fg},bg=${status_style_bg}"
