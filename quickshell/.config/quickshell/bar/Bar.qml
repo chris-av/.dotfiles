@@ -27,7 +27,7 @@ Scope {
             Rectangle {
                 anchors.fill: parent
                 radius: Theme.barRadius
-                color: Theme.bg
+                color: Qt.alpha(Theme.bg, 0.85)
 
                 // ── left ──
                 Row {
