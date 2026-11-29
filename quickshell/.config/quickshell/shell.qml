@@ -4,19 +4,21 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Services.Mpris
+import qs
 import qs.bar
 
 ShellRoot {
     id: root
 
-    property string themeFg:     "#e0def4"
-    property string themeBg:     "#99191724"
-    property string sidebarBg:   "#e6191724"   // ~90% opaque; first two hex digits = alpha
-    property string themeRawBg:  "#191724"
-    property string themeAccent: "#9ccfd8"
-    property string themeSecond: "#ebbcba"
-    property string themeWarm:   "#eb6f92"
-    property string themeFresh:  "#31748f"
+    // colors follow the desktop theme (see Theme.qml)
+    property color themeFg:     Theme.fg
+    property color themeBg:     Qt.alpha(Theme.bg, 0.6)
+    property color sidebarBg:   Qt.alpha(Theme.bg, 0.9)   // sidebar opacity
+    property color themeRawBg:  Theme.bg
+    property color themeAccent: Theme.blue
+    property color themeSecond: Theme.cyan
+    property color themeWarm:   Theme.red
+    property color themeFresh:  Theme.green
 
     property int  highestZ:     0
     property var  stickerSizes: ({})

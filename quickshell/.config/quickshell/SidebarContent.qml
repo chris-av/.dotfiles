@@ -128,17 +128,17 @@ Item {
                                 anchors.fill: parent
                                 radius: 14
                                 color: btnMouse.pressed
-                                    ? Qt.rgba(1, 1, 1, 0.10)
+                                    ? Qt.alpha(themeFg, 0.10)
                                     : btnMouse.containsMouse
-                                        ? Qt.rgba(1, 1, 1, 0.07)
-                                        : Qt.rgba(1, 1, 1, 0.04)
+                                        ? Qt.alpha(themeFg, 0.07)
+                                        : Qt.alpha(themeFg, 0.04)
                                 Behavior on color { ColorAnimation { duration: 180 } }
 
                                 border {
                                     width: 1
                                     color: btnMouse.containsMouse
                                         ? Qt.rgba(btnRoot.roleColor.r, btnRoot.roleColor.g, btnRoot.roleColor.b, 0.55)
-                                        : Qt.rgba(1, 1, 1, 0.09)
+                                        : Qt.alpha(themeFg, 0.09)
                                 }
                                 Behavior on border.color { ColorAnimation { duration: 220 } }
 
@@ -183,8 +183,8 @@ Item {
             Layout.fillWidth: true
             Layout.preferredHeight: playerLayout.implicitHeight + 40
             radius: 24
-            color: "#12ffffff"
-            border { width: 1; color: "#0effffff" }
+            color: Qt.alpha(themeFg, 0.071)
+            border { width: 1; color: Qt.alpha(themeFg, 0.055) }
             visible: hasPlayer
 
             ColumnLayout {
@@ -200,7 +200,7 @@ Item {
                     Rectangle {
                         id: artContainer
                         width: 85; height: 85; radius: 20
-                        color: "#2affffff"
+                        color: Qt.alpha(themeFg, 0.165)
 
                         property bool showingA: true
                         property string artUrl: activePlayer?.trackArtUrl ?? ""
@@ -297,7 +297,7 @@ Item {
                     Layout.fillWidth: true
                     height: progressMouse.containsMouse ? 7 : 4
                     radius: 3
-                    color: progressMouse.containsMouse ? "#2effffff" : "#1cffffff"
+                    color: progressMouse.containsMouse ? Qt.alpha(themeFg, 0.18) : Qt.alpha(themeFg, 0.11)
                     Behavior on height { NumberAnimation { duration: 160; easing.type: Easing.OutQuart } }
                     Behavior on color  { ColorAnimation  { duration: 160 } }
 
