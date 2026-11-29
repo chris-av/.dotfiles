@@ -13,3 +13,16 @@ hl.monitor({
   position = "-3840x0",
   scale    = 1,
 })
+
+hl.monitor({
+  output   = "desc:Philips Consumer Electronics Company Philips FTV",
+  mode     = "1920x1080@60.00Hz",
+  position = "-3840x0",
+  scale    = 1,
+  reserved_area = {
+    top = 40,
+    bottom = 40,
+    left = 50,
+    right = 50,
+  },
+})
