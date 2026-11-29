@@ -1,5 +1,4 @@
 function determinePkgManager() {
-
   for arg in "$@"; do
     case $arg in 
       "arch")
@@ -13,6 +12,4 @@ function determinePkgManager() {
         ;;
     esac
   done
-
 }
-

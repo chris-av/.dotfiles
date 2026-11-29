@@ -1,4 +1,3 @@
-
 hi Pmenu ctermfg=black ctermbg=DarkGreen 
 hi PmenuSel ctermfg=white ctermbg=DarkGreen 
 
@@ -10,4 +9,3 @@ hi CocInfoFloat ctermfg=white ctermbg=blue
 
 hi CocWarningSign ctermfg=yellow
 hi CocWarningFloat ctermfg=black ctermbg=yellow
-

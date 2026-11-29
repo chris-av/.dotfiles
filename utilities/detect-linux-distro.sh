@@ -3,6 +3,4 @@ function detectLinuxDistro() {
   # distro="$(head -n 1 /etc/os-release | grep -o '".*"' | sed 's/"//g')"
   distro="$(grep "^ID=" /etc/os-release | sed 's/ID=//g')"
   echo $distro
-
 }
-

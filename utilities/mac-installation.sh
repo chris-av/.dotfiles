@@ -43,6 +43,3 @@ git clone https://github.com/powerline/fonts.git ~/Downloads/powerline-fonts --d
 ~/Downloads/powerline-fonts/install.sh
 echo "cleaning up, removing the directory now ... "
 rm -rf ~/Downloads/powerline-fonts/
-
-
-
