@@ -41,6 +41,9 @@ currstatfmt+="#[fg=${window_z_fg},bg=${window_z_bg}]${left_sep}"            # en
 
 tmux set-window-option -g window-status-current-format "$currstatfmt"
 tmux set-window-option -g window-status-format "#[fg=${window_fmt_fg}]#[bg=${window_fmt_bg}] #I #W${flags}"
+tmux set-window-option -g window-status-style "default"
+tmux set-window-option -g window-status-current-style "default"
+tmux set-window-option -g window-status-last-style "default"
 tmux set-window-option -g window-status-activity-style "bold"
 tmux set-window-option -g window-status-bell-style "bold"
 tmux set -wg mode-style bg="${window_sel_bg}",fg="${window_sel_fg}"
