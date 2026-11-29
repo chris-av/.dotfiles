@@ -107,25 +107,3 @@ export PS1;
 
 PS2="\[${yellow}\]→ \[${reset}\]";
 export PS2;
-
-
-
-
-
-
-# LS_COLORS="di=01;35:";		# directory
-# LS_COLORS+="fi=00:";		# file
-# LS_COLORS+="ln=35:";		# symlink, link
-# LS_COLORS+="so=32:";		# socket
-# LS_COLORS+="pi=33:";		# fifo, pipe [named pipe]
-# LS_COLORS+="ex=97:";		# executable file [set executable by chmod +x filename]
-# LS_COLORS+="bd=34;46:";		# block device
-# LS_COLORS+="cd=34;43:";		# character device
-# LS_COLORS+="su=30;41:";		# file with setuid
-# LS_COLORS+="sg=30;46:";		# file with setgid
-# LS_COLORS+="tw=30;42:";		# direrctoy that is sticky and other writable
-# LS_COLORS+="ow=30;43:";		# directory that is not sticky and other writable
-#
-#
-# export LS_COLORS
-
