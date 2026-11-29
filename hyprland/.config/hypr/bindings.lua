@@ -145,5 +145,6 @@ mod({ "SHIFT", "W" },    hl.dsp.exec_cmd("~/.config/hypr/scripts/select-wallpape
 -- Quickshell & misc
 mod({ "Q" }, hl.dsp.exec_cmd("quickshell ipc call sidebar toggle"))
 mod({ "T" }, hl.dsp.exec_cmd("quickshell ipc call topbar toggle"))
+mod({ "W" }, hl.dsp.exec_cmd("quickshell ipc call overview toggle"))
 
 mod({ "SHIFT", "B" }, hl.dsp.exec_cmd("~/scripts/check-bluetooth-dev-battery.sh"))

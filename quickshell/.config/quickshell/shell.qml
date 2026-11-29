@@ -176,6 +176,13 @@ ShellRoot {
     }
 
     IpcHandler {
+        target: "overview"
+        function show()   { overview.show() }
+        function hide()   { overview.hide() }
+        function toggle() { overview.toggle() }
+    }
+
+    IpcHandler {
         target: "keybinds"
         function show()   { keybindsWindow.show() }
         function hide()   { keybindsWindow.hide() }
@@ -288,6 +295,8 @@ ShellRoot {
     }
 
     Bar {}
+
+    Overview { id: overview }
 
     KeybindsWindow {
         id: keybindsWindow
