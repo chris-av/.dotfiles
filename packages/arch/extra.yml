@@ -265,11 +265,6 @@
   description: >
     Network connection manager and user applications
 
-- name: network-manager-applet
-  repository: extra
-  description: >
-    Applet for managing network connections
-
 - name: nmap
   repository: extra
   description: >
