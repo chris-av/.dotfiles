@@ -3,6 +3,8 @@ import Quickshell
 import Quickshell.Widgets
 import Quickshell.Services.SystemTray
 import qs
+import qs.bar.components
+import qs.bar.popups
 
 // Background apps (Discord, Slack, ...).
 // Left: activate · Right: app menu · Middle: secondary action.
@@ -37,13 +39,14 @@ Rectangle {
                     asynchronous: true
                 }
 
-                QsMenuAnchor {
+                BarPopup {
                     id: menu
-                    menu: entry.modelData.menu
-                    anchor.item: entry
-                    anchor.edges: Edges.Bottom
-                    anchor.gravity: Edges.Bottom
-                    anchor.margins.top: 10
+                    anchorItem: entry
+                    TrayMenu {
+                        rootMenu: entry.modelData.menu
+                        active: menu.visible
+                        onDone: menu.open = false
+                    }
                 }
 
                 MouseArea {
@@ -53,7 +56,7 @@ Rectangle {
                     onClicked: (ev) => {
                         const item = entry.modelData
                         if (ev.button === Qt.RightButton || (ev.button === Qt.LeftButton && item.onlyMenu)) {
-                            if (item.hasMenu) menu.open()
+                            if (item.hasMenu) menu.open = !menu.open
                         } else if (ev.button === Qt.LeftButton) {
                             item.activate()
                         } else {

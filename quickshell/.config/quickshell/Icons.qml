@@ -23,6 +23,8 @@ Singleton {
     readonly property string warning:     g(0x26a0)
     readonly property string lock:        g(0xf023)
     readonly property string check:       g(0xf00c)
+    readonly property string back:        g(0xf060)
+    readonly property string chevronRight: g(0xf054)
     readonly property string bluetooth:   g(0xf294)
 
     readonly property var    brightness: [0xf00de, 0xf00df, 0xf00e0].map(g)
