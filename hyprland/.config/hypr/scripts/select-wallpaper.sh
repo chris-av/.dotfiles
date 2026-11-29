@@ -128,12 +128,6 @@ update_wallpaper() {
       killall -SIGUSR1 "$p"
     fi
   done
-
-  # update waybar style
-  cp ~/.config/waybar/themes/$kitty_theme.css ~/.config/waybar/tmp/style.css
-  pkill -x waybar
-  waybar -c ~/.config/waybar/config.jsonc -s ~/.config/waybar/tmp/style.css &
-
 }
 
 update_wallpaper

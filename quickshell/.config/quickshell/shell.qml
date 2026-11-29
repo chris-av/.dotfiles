@@ -4,12 +4,14 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Services.Mpris
+import qs.bar
 
 ShellRoot {
     id: root
 
     property string themeFg:     "#e0def4"
     property string themeBg:     "#99191724"
+    property string sidebarBg:   "#e6191724"   // ~90% opaque; first two hex digits = alpha
     property string themeRawBg:  "#191724"
     property string themeAccent: "#9ccfd8"
     property string themeSecond: "#ebbcba"
@@ -166,9 +168,9 @@ ShellRoot {
 
     IpcHandler {
         target: "topbar"
-        function show()   { topbar.show() }
-        function hide()   { topbar.hide() }
-        function toggle() { topbar.toggle() }
+        function show()   { BarState.visible = true }
+        function hide()   { BarState.visible = false }
+        function toggle() { BarState.visible = !BarState.visible }
     }
 
     IpcHandler {
@@ -218,7 +220,7 @@ ShellRoot {
         Rectangle {
             anchors.fill: parent
             radius: 15
-            color:  root.themeBg
+            color:  root.sidebarBg
             clip:   true
 
             SidebarContent {
@@ -283,16 +285,7 @@ ShellRoot {
         themeBg:     root.themeBg
     }
 
-    Topbar {
-        id: topbar
-        themeFg:     root.themeFg
-        themeBg:     root.themeBg
-        themeRawBg:  root.themeRawBg
-        themeAccent: root.themeAccent
-        themeSecond: root.themeSecond
-        themeWarm:   root.themeWarm
-        themeFresh:  root.themeFresh
-    }
+    Bar {}
 
     KeybindsWindow {
         id: keybindsWindow

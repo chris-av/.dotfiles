@@ -96,11 +96,8 @@ hl.layer_rule({
 })
 
 hl.layer_rule({
-  name = "topbar-glass",
-  blur = true,
-  xray = true,
+  name = "topbar",
   animation = "slide",
-  ignore_alpha = 0.5,
   match = {
     namespace = "quickshell-topbar",
   },
