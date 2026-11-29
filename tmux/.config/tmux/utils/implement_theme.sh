@@ -29,5 +29,3 @@ tmux set-window-option -g window-status-current-format "#[fg=${window_x_fg},bg=$
 tmux set-window-option -g window-status-format "#[fg=${window_fmt_fg}]#[bg=${window_fmt_bg}] #I #W${flags}"
 tmux set-window-option -g window-status-activity-style "bold"
 tmux set-window-option -g window-status-bell-style "bold"
-
-
