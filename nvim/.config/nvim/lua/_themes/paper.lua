@@ -25,7 +25,9 @@ M.palette = {
   identifier     = "#493D2D",
 
   -- Interface
-  cursor         = "#493D2D",
+  cursor         = "#8E897D", -- pencil
+  cursor_text    = "#282621",
+  graphite       = "#55524C",
   cursorline     = "#E4D9C1",
   selection      = "#D8C9AC",
   border         = "#C8B99D",
@@ -101,8 +103,8 @@ M.highlight_groups = {
   NormalFloat = { fg = p.foreground, bg = t.float_bg, },
   FloatBorder = { fg = p.border, bg = t.float_bg, },
   FloatTitle = { fg = p.secondary, bg = t.float_bg, bold = true, },
-  Cursor = { fg = p.background, bg = p.cursor, },
-  lCursor = { fg = p.background, bg = p.cursor, },
+  Cursor = { fg = p.cursor_text, bg = p.cursor, },
+  lCursor = { fg = p.cursor_text, bg = p.cursor, },
   CursorLine = { bg = p.cursorline, },
   CursorColumn = { bg = p.cursorline, },
   CursorLineNr = { fg = p.active_line, bold = true, },
@@ -323,27 +325,27 @@ M.highlight_groups = {
 M.lualine = {
   theme = {
     normal = {
-      a = { bg = p.secondary, fg = p.background, gui = "bold" },
+      a = { bg = p.graphite, fg = p.background, gui = "bold" },
       b = { bg = p.background_dim, fg = p.foreground },
       c = { bg = p.background_alt, fg = p.foreground },
     },
     insert = {
-      a = { bg = p.type, fg = p.background, gui = "bold" },
+      a = { bg = p.graphite, fg = p.background, gui = "bold" },
       b = { bg = p.background_dim, fg = p.foreground },
       c = { bg = p.background_alt, fg = p.foreground },
     },
     visual = {
-      a = { bg = p.warning, fg = p.background, gui = "bold" },
+      a = { bg = p.graphite, fg = p.background, gui = "bold" },
       b = { bg = p.background_dim, fg = p.foreground },
       c = { bg = p.background_alt, fg = p.foreground },
     },
     replace = {
-      a = { bg = p.error, fg = p.background, gui = "bold" },
+      a = { bg = p.graphite, fg = p.background, gui = "bold" },
       b = { bg = p.background_dim, fg = p.foreground },
       c = { bg = p.background_alt, fg = p.foreground },
     },
     command = {
-      a = { bg = p.string, fg = p.background, gui = "bold" },
+      a = { bg = p.graphite, fg = p.background, gui = "bold" },
       b = { bg = p.background_dim, fg = p.foreground },
       c = { bg = p.background_alt, fg = p.foreground },
     },
