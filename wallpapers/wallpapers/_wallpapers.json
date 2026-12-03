@@ -50,5 +50,9 @@
   "Neon": {
     "kitty_theme": "fluoromachine",
     "wallpaper": "skull-army.png"
+  },
+  "Paper": {
+    "kitty_theme": "paper",
+    "wallpaper": "flowers-pastel.jpg"
   }
 }

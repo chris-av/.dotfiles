@@ -18,6 +18,7 @@ M.theme_table = {
   ["rose-pine"] = { colorscheme = "rose-pine-main", lualine_theme = "auto", },
   ["fluoromachine"] = { colorscheme = "fluoromachine", lualine_theme = themes["fluoromachine"].lualine, },
   ["habamin"] = { colorscheme = "habamin", lualine_theme = themes["habamin"].lualine, },
+  ["paper"] = { colorscheme = "paper", lualine_theme = themes["paper"].lualine, },
 }
 
 -- set colorscheme based on environment variable

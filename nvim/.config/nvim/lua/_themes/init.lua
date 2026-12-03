@@ -8,5 +8,6 @@ return {
   gruvbox = require("_themes.gruvbox"),
   habamin = require("_themes.habamin"),
   matrix = require("_themes.matrix"),
+  paper = require("_themes.paper"),
   snazzy = require("_themes.snazzy"),
 }
