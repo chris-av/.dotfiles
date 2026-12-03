@@ -47,6 +47,10 @@ tmux set-window-option -g window-status-last-style "default"
 tmux set-window-option -g window-status-activity-style "bold"
 tmux set-window-option -g window-status-bell-style "bold"
 tmux set -wg mode-style bg="${window_sel_bg}",fg="${window_sel_fg}"
+# tmux 3.8 defaults these to "#{E:mode-style}", which resolves to nothing,
+# leaving copy-mode selections unhighlighted; set them explicitly
+tmux set -wg copy-mode-selection-style "bg=${window_sel_bg},fg=${window_sel_fg}"
+tmux set -wg copy-mode-position-style "bg=${window_sel_bg},fg=${window_sel_fg}"
 
 # copy-mode search match highlighting
 tmux set-option -g copy-mode-match-style "bg=${copy_mode_match_bg:-$window_sel_bg},fg=${copy_mode_match_fg:-$window_sel_fg}"
