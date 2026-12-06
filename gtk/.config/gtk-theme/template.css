@@ -1,0 +1,101 @@
+/*
+ * GTK color template, rendered by ~/.config/hypr/scripts/update-gtk-theme.sh
+ * into ~/.config/gtk-3.0/gtk.css and ~/.config/gtk-4.0/gtk.css.
+ *
+ * Double-brace placeholders come from the active kitty theme
+ * (~/.config/kitty/tmp/current-theme.conf). Everything else is derived with
+ * GTK's mix()/alpha() so it works for both light and dark palettes, mirroring
+ * quickshell/Theme.qml. Base theme: adw-gtk3 / adw-gtk3-dark (libadwaita names).
+ */
+
+/* ── raw palette ── */
+@define-color bg      {{background}};
+@define-color fg      {{foreground}};
+@define-color accent  {{accent}};
+@define-color sel_bg  {{selection_background}};
+@define-color sel_fg  {{selection_foreground}};
+@define-color red     {{color1}};
+@define-color green   {{color2}};
+@define-color yellow  {{color3}};
+@define-color blue    {{color4}};
+@define-color magenta {{color5}};
+@define-color cyan    {{color6}};
+
+/* ── derived (same ratios as Theme.qml) ── */
+@define-color surface   mix(@bg, @fg, 0.065);
+@define-color overlay   mix(@bg, @fg, 0.13);
+@define-color highlight mix(@bg, @fg, 0.20);
+@define-color border    mix(@bg, @fg, 0.09);
+@define-color muted     mix(@fg, @bg, 0.57);
+
+/* ── libadwaita / adw-gtk3 named colors ── */
+@define-color accent_color      @accent;
+@define-color accent_bg_color   @accent;
+@define-color accent_fg_color   @bg;
+
+@define-color destructive_color    @red;
+@define-color destructive_bg_color @red;
+@define-color destructive_fg_color @bg;
+@define-color success_color        @green;
+@define-color success_bg_color     @green;
+@define-color success_fg_color     @bg;
+@define-color warning_color        @yellow;
+@define-color warning_bg_color     @yellow;
+@define-color warning_fg_color     @bg;
+@define-color error_color          @red;
+@define-color error_bg_color       @red;
+@define-color error_fg_color       @bg;
+
+@define-color window_bg_color @bg;
+@define-color window_fg_color @fg;
+@define-color view_bg_color   @bg;
+@define-color view_fg_color   @fg;
+
+@define-color headerbar_bg_color       @surface;
+@define-color headerbar_fg_color       @fg;
+@define-color headerbar_border_color   @border;
+@define-color headerbar_backdrop_color @bg;
+@define-color headerbar_shade_color    alpha(black, 0.07);
+@define-color headerbar_darker_shade_color alpha(black, 0.12);
+
+@define-color sidebar_bg_color       @surface;
+@define-color sidebar_fg_color       @fg;
+@define-color sidebar_backdrop_color mix(@bg, @fg, 0.04);
+@define-color sidebar_border_color   @border;
+@define-color sidebar_shade_color    alpha(black, 0.07);
+
+@define-color secondary_sidebar_bg_color       @bg;
+@define-color secondary_sidebar_fg_color       @fg;
+@define-color secondary_sidebar_backdrop_color @bg;
+@define-color secondary_sidebar_border_color   @border;
+@define-color secondary_sidebar_shade_color    alpha(black, 0.07);
+
+@define-color card_bg_color    @surface;
+@define-color card_fg_color    @fg;
+@define-color card_shade_color alpha(black, 0.07);
+
+@define-color dialog_bg_color  @bg;
+@define-color dialog_fg_color  @fg;
+@define-color popover_bg_color @surface;
+@define-color popover_fg_color @fg;
+@define-color popover_shade_color alpha(black, 0.07);
+
+@define-color thumbnail_bg_color @surface;
+@define-color thumbnail_fg_color @fg;
+
+@define-color shade_color             alpha(black, 0.07);
+@define-color scrollbar_outline_color alpha(@fg, 0.1);
+
+/* ── GTK3 bits the named colors don't reach ── */
+selection,
+*:selected,
+*:selected:focus,
+.view:selected,
+.view text:selected,
+iconview:selected,
+treeview.view:selected,
+entry selection,
+textview text selection {
+  background-color: @sel_bg;
+  color: @sel_fg;
+}

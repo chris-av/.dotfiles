@@ -1,3 +1,8 @@
+- name: adw-gtk-theme
+  repository: extra
+  description: >
+    Unofficial GTK3 port of libadwaita, recolored from the kitty palette
+
 - name: alsa-utils
   repository: extra
   description: >

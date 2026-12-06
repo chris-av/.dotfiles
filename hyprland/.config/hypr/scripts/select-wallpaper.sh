@@ -119,6 +119,7 @@ update_wallpaper() {
 
   cat ~/.config/kitty/themes/$kitty_theme.conf > ~/.config/kitty/tmp/current-theme.conf
   cat ~/.config/ghostty/themes/$ghostty_theme.conf > ~/.config/ghostty/tmp/current-theme.conf
+  ~/.config/hypr/scripts/update-gtk-theme.sh
   local restart_processes=("kitty" "nvim")
   for p in "${restart_processes[@]}"; do
     echo "checking process : $p"
