@@ -72,6 +72,16 @@ hl.window_rule({
   },
 })
 
+hl.window_rule({
+  name = "zircon",
+  rounding = 10,
+  animation = "slide",
+  match = {
+    initial_class = "io.github.zircon.RPlot",
+  },
+})
+
+
 -- layer rules
 hl.layer_rule({
   name = "quickshell-sidebar",
