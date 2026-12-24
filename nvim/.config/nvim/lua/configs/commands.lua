@@ -12,13 +12,6 @@ vim.api.nvim_create_user_command(
   { desc = "toggle virtual line diagnostics", }
 )
 
-local group = vim.api.nvim_create_augroup('term', { clear = true })
-vim.api.nvim_create_autocmd("TermOpen", {
-  pattern = {},
-  command = "setlocal listchars = nonumber norelativenumber",
-  group = group,
-})
-
 vim.api.nvim_create_user_command(
   "LspInfo",
   function()
