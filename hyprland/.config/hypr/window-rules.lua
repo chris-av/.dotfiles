@@ -124,6 +124,15 @@ hl.layer_rule({
   },
 })
 
+-- the deck animates itself in QML
+hl.layer_rule({
+  name = "notifications",
+  no_anim = true,
+  match = {
+    namespace = "quickshell-notifications",
+  },
+})
+
 -- configure the grouped window rules and colors
 hl.config({
   group = {

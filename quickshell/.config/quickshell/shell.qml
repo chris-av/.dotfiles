@@ -6,6 +6,7 @@ import Quickshell.Wayland
 import Quickshell.Services.Mpris
 import qs
 import qs.bar
+import qs.notifications
 
 ShellRoot {
     id: root
@@ -295,6 +296,8 @@ ShellRoot {
     }
 
     Bar {}
+
+    NotificationDeck {}
 
     Overview { id: overview }
 

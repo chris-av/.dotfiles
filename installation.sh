@@ -20,7 +20,7 @@ elif [[ "$unameOut" == "Linux" ]]; then
 
   echo "creating symlinks now"
   stow -v aliases git nvim tmux vim zsh \
-    cava hyprland mpd waybar mako \
+    cava hyprland mpd waybar \
     kitty ghostty \
     rofi wofi\
     fd ripgrep \

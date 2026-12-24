@@ -225,11 +225,6 @@
   description: >
     Lists open files for running Unix processes
 
-- name: mako
-  repository: extra
-  description: >
-    Lightweight notification daemon for Wayland
-
 - name: man-db
   repository: extra
   description: >
