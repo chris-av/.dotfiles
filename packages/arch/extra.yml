@@ -240,11 +240,6 @@
   description: >
     A dead-simple tool to sign files and verify digital signatures
 
-- name: mpd
-  repository: extra
-  description: >
-    Flexible, powerful, server-side application for playing music
-
 - name: mpv
   repository: extra
   description: >
