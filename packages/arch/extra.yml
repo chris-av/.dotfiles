@@ -260,6 +260,11 @@
   description: >
     Network connection manager and user applications
 
+- name: newsboat
+  repository: extra
+  description: >
+    RSS/Atom feed reader for text terminals
+
 - name: nmap
   repository: extra
   description: >

@@ -9,6 +9,9 @@ kitty/**/tmp/*
 # ghostty
 ghostty/**/tmp/*
 
+# newsboat
+newsboat/**/tmp/*
+
 # waybar
 waybar/**/tmp/*
 

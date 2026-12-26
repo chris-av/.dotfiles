@@ -24,6 +24,13 @@ elif [[ "$unameOut" == "Linux" ]]; then
     kitty ghostty \
     rofi wofi\
     fd ripgrep \
-    scripts quickshell gtk
+    scripts quickshell gtk newsboat
+
+  # newsboat's config includes this file, so make sure it exists
+  newsboat_dir="$HOME/.config/newsboat"
+  if [[ ! -f "$newsboat_dir/tmp/current-theme.conf" ]]; then
+    mkdir -p "$newsboat_dir/tmp"
+    cp "$newsboat_dir/themes/embark.conf" "$newsboat_dir/tmp/current-theme.conf"
+  fi
 
 fi

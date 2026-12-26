@@ -73,3 +73,7 @@ fi
 if command -v moor 2>&1 >/dev/null; then
   alias less='moor --style=swapoff'
 fi
+
+if command -v newsboat 2>&1 >/dev/null; then
+  alias rss='newsboat'
+fi
