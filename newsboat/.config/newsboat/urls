@@ -1,10 +1,63 @@
-https://econvitals.org/feeds/daily-economic-briefing.xml
-https://www.nominalnews.com/feed
-https://rss.politico.com/congress.xml "~Politico - Congress"
-https://rss.politico.com/politics-news.xml "~Politico - Politics News"
-https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml "~NYT - Politics"
-https://rss.nytimes.com/services/xml/rss/nyt/Business.xml "~NYT - Business"
-https://thedispatch.com/feed/?newsletter-brands=gfile "~Dispatch - G-File"
-https://thedispatch.com/feed/?newsletter-brands=morning "~Dispatch - Morning Dispatch"
-https://thedispatch.com/category/politics/feed "~Dispatch - Politics"
-https://www.nationalreview.com/feed/ "~National Review"
+# ============================================================
+# ECONOMICS & ECONOMIC ANALYSIS
+# ============================================================
+
+https://econvitals.org/feeds/daily-economic-briefing.xml economics
+https://www.nominalnews.com/feed economics
+
+
+# ============================================================
+# NEWS & JOURNALISM
+# ============================================================
+
+# Politics & Government
+
+https://rss.politico.com/congress.xml "~Politico - Congress" news politics
+https://rss.politico.com/politics-news.xml "~Politico - Politics News" news politics
+https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml "~NYT - Politics" news politics
+https://thedispatch.com/feed/?newsletter-brands=morning "~Dispatch - Morning Dispatch" news conservative politics
+https://thedispatch.com/category/politics/feed "~Dispatch - Politics" news conservative politics
+
+# Business & Markets
+
+https://rss.nytimes.com/services/xml/rss/nyt/Business.xml "~NYT - Business" news business
+
+
+# ============================================================
+# COMMENTARY & OPINION
+# ============================================================
+
+# Conservative
+
+https://thedispatch.com/feed/?newsletter-brands=gfile "~Dispatch - G-File" commentary conservative politics
+https://www.nationalreview.com/feed/ "~National Review" commentary conservative politics
+
+
+# ============================================================
+# OFFICIAL & INSTITUTIONAL RELEASES
+# ============================================================
+
+# Fiscal Policy
+
+https://www.cbo.gov/rss/publications.xml "~CBO - Publications" official fiscal
+
+# Monetary Policy
+
+https://www.federalreserve.gov/feeds/press_monetary.xml "~Fed - Monetary Policy" official monetary
+
+# Economic Statistics
+
+https://apps.bea.gov/rss/rss.xml "~BEA - Economic Releases" official economics
+
+# Foreign Affairs & Diplomacy
+
+
+# ============================================================
+# RESEARCH & POLICY BRIEFS
+# ============================================================
+
+# Economic Research
+
+# Domestic Policy
+
+# International Affairs
