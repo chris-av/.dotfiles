@@ -13,11 +13,9 @@ return {
     local dapui = require('dapui')
     local dapui_widgets = require('dap.ui.widgets')
     local telescope = require("telescope")
-    local helpers = require("utils.helpers")
+    local notify = require("utils.notifications")
 
     telescope.load_extension('dap')
-
-    dap.set_log_level('DEBUG')
 
     local signs = {
       DapBreakpoint = { icon = "", hl = { fg = "red", bg = "" } },
@@ -35,15 +33,9 @@ return {
       vim.api.nvim_set_hl(0, name, { fg = fg, bg = bg })
     end
 
-    -- dapui
+    -- dapui, stays open when the program ends so its output can be read
     dap.listeners.after.event_initialized["dapui_config"] = function()
       dapui.open({ reset = true, })
-    end
-    dap.listeners.before.event_terminated["dapui_config"] = function()
-      dapui.close()
-    end
-    dap.listeners.before.event_exited["dapui_config"] = function()
-      dapui.close()
     end
 
     dapui.setup({
@@ -105,23 +97,34 @@ return {
       windows = { indent = 1 },
     })
 
-    -- node debuggers
     local node_config = require("debuggers.node")
-    dap.adapters.node = node_config.adapter
-    dap.configurations.javascript = node_config.configurations
-
-
-    -- python debugger setup
-    helpers.prepare_pyenv()
-    require('dap-python').setup("~/.virtualenvs/debugpy/bin/python")
-
     local python_config = require("debuggers.python")
+    local rust_config = require("debuggers.rust")
+
+    for _, debugger in ipairs({ node_config, python_config, rust_config }) do
+      if vim.fn.executable(debugger.command) == 0 then
+        notify.notify_warn("DAP", "missing debug adapter, run :MasonInstall " .. debugger.package)
+      end
+    end
+
+    -- node, browser and rust debuggers
+    for _, debugger in ipairs({ node_config, rust_config }) do
+      for name, adapter in pairs(debugger.adapters) do
+        dap.adapters[name] = adapter
+      end
+      for _, filetype in ipairs(debugger.filetypes) do
+        dap.configurations[filetype] = debugger.configurations
+      end
+    end
+
+    -- python debugger, dap-python registers the adapter
+    require('dap-python').setup(python_config.command)
     dap.configurations.python = python_config.configurations
 
     local toggle_cond_breakpoint = function()
       -- dap.set_breakpoint(nil, nil, vim.fn.input("Log point message: "))
       local condition = vim.fn.input({ prompt = 'Breakpoint Condition: ' })
-      if condition then
+      if condition ~= "" then
         dap.toggle_breakpoint(condition, nil, nil, true)
       end
     end
@@ -133,8 +136,9 @@ return {
 
     -- runners
     vim.keymap.set("n", "<leader>daa", node_config.runners.attachGeneric, { desc = "Debugger (DAP) - attach" })
-    vim.keymap.set("n", "<leader>dar", node_config.runners.attachToRemote, { desc = "Debugger (DAP) - attach to remote" })
     vim.keymap.set('n', '<leader>dh', dapui_widgets.hover, { desc = "DAP - widget hover" })
+
+    vim.keymap.set('n', '<leader>du', dapui.toggle, { desc = "DAP - toggle ui" })
 
     -- debugging
     vim.keymap.set('n', '<F12>', dap.step_out, { desc = "Debugger (DAP) - step out" })
