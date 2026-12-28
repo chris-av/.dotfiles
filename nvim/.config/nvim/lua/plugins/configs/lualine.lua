@@ -57,6 +57,16 @@ return {
       }
     })
 
+    -- themes can override these with `winbar` and `inactive_winbar`
+    local default_winbar = {
+      lualine_a = {},
+      lualine_b = {},
+      lualine_c = {},
+      lualine_x = {},
+      lualine_y = {},
+      lualine_z = { { 'filename', path = 1 } }
+    }
+
     -- now call lualine, and extend it with gps
     lualine.setup({
       options = {
@@ -72,22 +82,8 @@ return {
         lualine_y = {},
         lualine_z = {}
       },
-      winbar = {
-        lualine_a = {},
-        lualine_b = {},
-        lualine_c = {},
-        lualine_x = {},
-        lualine_y = {},
-        lualine_z = { { 'filename', path = 1 } }
-      },
-      inactive_winbar = {
-        lualine_a = {},
-        lualine_b = {},
-        lualine_c = {},
-        lualine_x = {},
-        lualine_y = {},
-        lualine_z = { { 'filename', path = 1 } }
-      },
+      winbar = lualine_config.winbar or default_winbar,
+      inactive_winbar = lualine_config.inactive_winbar or default_winbar,
       tabline = {},
       extensions = {}
     })

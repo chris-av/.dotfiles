@@ -1,347 +1,395 @@
 local M = {}
 
+-- Noir: a grey system.
+--   1. No pure white. Text uses six even steps; surfaces use two.
+--   2. Color means state (git, diffs, diagnostics), never syntax.
+--   3. Emphasis comes from tone, not from light blocks.
 M.palette = {
   none = "none",
   black = "#000000",
-  white = "#ffffff",
-  grey_lightest = "#c4c4c4",
-  grey = "#a7afa7",
-  grey_light = "#a7afa7",
-  grey_dark = "#666666",
-  grey_semitransparent = "#212121",
 
-  -- misc colors; use sparingly
-  red = "#ff5b56",
-  red_nvim = "NvimDarkRed",
-  orange = "#ffaf00",
-  green = "#5af78d",
-  lightblue = "#c1ddff",
+  -- text, brightest to dimmest
+  grey_1 = "#e4e4e4",
+  grey_2 = "#cccccc",
+  grey_3 = "#b4b4b4",
+  grey_4 = "#9c9c9c",
+  grey_5 = "#848484",
+  grey_6 = "#6c6c6c",
 
+  -- surfaces
+  grey_7 = "#3c3c3c",
+  grey_8 = "#242424",
+
+  -- accents; green and red match kitty's noir theme
+  green = "#71daa9",
+  red = "#e9636e",
+  amber = "#d7b56d",
+  green_dark = "#12291f",
+  red_dark = "#2e1719",
 }
 
-M.kitty = {}
+local p = M.palette
 
 M.theme = {
-  foreground = M.palette.white,
-  background = M.palette.black,
+  background = p.black,
 
-  primary_fg = M.palette.white,
-  primary_bg = M.palette.black,
-  secondary_fg = M.palette.grey,
-  secondary_bg = M.palette.black,
+  -- text roles
+  name = p.grey_1,    -- functions, types, headings, selected items
+  text = p.grey_2,    -- variables, body text
+  field = p.grey_3,   -- struct fields, properties, directories, icons
+  literal = p.grey_4, -- strings, numbers, secondary text
+  syntax = p.grey_5,  -- keywords, operators, punctuation, inactive titles
+  faint = p.grey_6,   -- comments, line numbers
 
-  success = M.palette.grey,
-  warn = M.palette.orange,
-  info = M.palette.lightblue,
-  hint = M.palette.lightblue,
-  error = M.palette.red,
+  -- surface roles
+  line = p.grey_7,    -- borders, separators, selected row, matches
+  surface = p.grey_8, -- visual selection, title bars
 
-  active = M.palette.grey,
-  inactive = M.palette.grey,
+  -- state roles
+  success = p.green,
+  warn = p.amber,
+  error = p.red,
+  info = p.grey_4,
+  hint = p.grey_5,
 
-  selected_fg = M.palette.black,
-  selected_bg = M.palette.grey,
-
-  border = M.palette.grey,
-  popup_fg = M.palette.grey,
-  popup_bg = M.palette.black,
-  icon = M.palette.grey,
-
-  add = M.palette.grey,
-  remove = M.palette.grey,
-  modified = M.palette.grey,
-
-  folded_fg = M.palette.grey,
-  folded_bg = M.palette.black,
-
-  ["keyword"] = M.palette.grey,
-
+  add = p.green,
+  remove = p.red,
+  modified = p.amber,
+  add_bg = p.green_dark,
+  remove_bg = p.red_dark,
 }
 
+local t = M.theme
+
 M.highlight_groups = {
-  Normal = { fg = M.theme.foreground, },
-  NormalFloat = { fg = M.theme.foreground, bg = M.theme.background, },
+  -- Editor
+  Normal = { fg = t.text },
+  Visual = { bg = t.surface },
+  Cursor = { fg = t.background, bg = t.text },
+  CursorLine = {},
+  CursorColumn = { bg = t.surface },
+  ColorColumn = { bg = t.surface },
+  LineNr = { fg = t.faint },
+  CursorLineNr = { fg = t.field },
+  SignColumn = { fg = t.syntax },
+  FoldColumn = { fg = t.faint },
+  Folded = { fg = t.syntax },
+  NonText = { fg = t.line },
+  SpecialKey = { fg = t.line },
+  Conceal = { fg = t.syntax },
+  Directory = { fg = t.field },
+  Title = { fg = t.name },
+  WinSeparator = { fg = t.line },
+  MatchParen = { fg = t.name, bg = t.line, bold = true },
 
-  Visual = { fg = M.palette.grey_lightest, bg = M.palette.grey_semitransparent, },
+  -- Search
+  Search = { fg = t.name, bg = t.line },
+  CurSearch = { fg = t.background, bg = t.text },
+  IncSearch = { fg = t.background, bg = t.text },
+  Substitute = { fg = t.background, bg = t.text },
+  QuickFixLine = { fg = t.name, bg = t.line },
 
-  Directory = { fg = M.theme.foreground, },
+  -- Floats
+  NormalFloat = { fg = t.text, bg = t.background },
+  FloatBorder = { fg = t.line, bg = t.background },
+  FloatTitle = { fg = t.literal, bg = t.background },
+  FloatFooter = { fg = t.faint, bg = t.background },
 
-  IncSearch = { fg = M.theme.background, bg = M.theme.foreground, },
-  Search = { fg = M.theme.background, bg = M.theme.foreground, bold = true, },
-  Substitute = { fg = M.theme.background, bg = M.theme.foreground, },
+  -- Bars
+  StatusLine = { fg = t.text },
+  StatusLineNC = { fg = t.syntax },
+  WinBar = { fg = t.name },
+  WinBarNC = { fg = t.syntax },
+  TabLine = { fg = t.syntax },
+  TabLineFill = { fg = t.syntax },
+  TabLineSel = { fg = t.name, bg = t.surface },
 
-  MatchParen = { fg = M.theme.background, bg = M.theme.foreground, },
+  -- Menus
+  Pmenu = { fg = t.text, bg = t.background },
+  PmenuSel = { fg = t.name, bg = t.line },
+  PmenuKind = { fg = t.syntax },
+  PmenuKindSel = { fg = t.field, bg = t.line },
+  PmenuExtra = { fg = t.faint },
+  PmenuExtraSel = { fg = t.literal, bg = t.line },
+  PmenuMatch = { fg = t.name, underline = true },
+  PmenuMatchSel = { fg = t.name, bg = t.line, underline = true },
+  PmenuSbar = { bg = t.surface },
+  PmenuThumb = { bg = t.line },
+  WildMenu = { fg = t.name, bg = t.line },
 
-  ModeMsg = { fg = M.theme.foreground, },
-  MoreMsg = { fg = M.theme.foreground, },
-  NonText = { fg = M.theme.foreground, },
-
-  LineNr = { fg = M.palette.grey_dark, },
-  LineNrAbove = { fg = M.theme.foreground, },
-  LineNrBelow = { fg = M.theme.foreground, },
-  CursorLine = { fg = '', bg = '' },
-  CursorLineNr = { fg = M.palette.grey_light, },
-
-  StatusLine = { fg = M.theme.foreground, },
-  StatusLineNC = { fg = 'none', },
-  WinSeparator = { fg = M.theme.foreground, },
-  SignColumn = { fg = M.theme.foreground, },
-  Colorcolumn = { fg = M.theme.foreground, },
-
-  TabLineFill = { fg = M.theme.foreground, },
-  TabLine = { fg = M.theme.foreground, },
-  TabLineSel = { fg = M.theme.foreground, },
-
-  Pmenu = { fg = M.theme.foreground, },
-  PmenuSel = { fg = M.theme.background, bg = M.theme.foreground },
-  PmenuSbar = { fg = M.theme.foreground, },
-  Conceal = { fg = M.theme.foreground, },
-  Title = { fg = M.theme.foreground, },
-  Question = { fg = M.theme.foreground, },
-  SpecialKey = { fg = M.theme.foreground, },
-  WildMenu = { fg = M.theme.foreground, },
-  Folded = { fg = M.theme.foreground, },
-  FoldColumn = { fg = M.theme.foreground, },
+  -- Messages
+  ModeMsg = { fg = t.text },
+  MoreMsg = { fg = t.literal },
+  Question = { fg = t.text },
+  ErrorMsg = { fg = t.error },
+  WarningMsg = { fg = t.warn },
+  OkMsg = { fg = t.success },
 
   -- Spelling
-  -- SpellBad = { em = 'underline' },
-  -- SpellLocal = { em = 'underline' },
-  -- SpellCap = { em = 'underline' },
-  -- SpellRare = { em = 'underline' },
+  SpellBad = { undercurl = true, sp = t.error },
+  SpellCap = { undercurl = true, sp = t.warn },
+  SpellLocal = { undercurl = true, sp = t.syntax },
+  SpellRare = { undercurl = true, sp = t.syntax },
 
-  -- Syntax
-  Boolean = { fg = M.theme.foreground, },
-  Character = { fg = M.theme.foreground, },
-  Comment = { fg = M.palette.grey_dark, },
-  Conditional = { fg = M.theme.keyword, },
-  Constant = { fg = M.theme.keyword, },
-  Define = { fg = M.theme.keyword, },
-  Delimiter = { fg = M.theme.foreground, },
-  Float = { fg = M.theme.foreground, bg = M.theme.background, },
-  Function = { fg = M.theme.keyword, },
-  Identifier = { fg = M.theme.keyword, },
-  Include = { fg = M.theme.keyword, },
-  Keyword = { fg = M.theme.keyword, },
-  Label = { fg = M.theme.foreground, },
-  Number = { fg = M.theme.foreground, },
-  Operator = { fg = M.theme.foreground, },
-  PreProc = { fg = M.theme.foreground, },
-  Repeat = { fg = M.palette.grey, },
-  Special = { fg = M.theme.keyword, },
-  SpecialChar = { fg = M.theme.keyword, },
-  Statement = { fg = M.theme.foreground, },
-  StorageClass = { fg = M.theme.foreground, },
-  String = { fg = M.theme.foreground, },
-  Structure = { fg = M.theme.keyword, },
-  Tag = { fg = M.theme.foreground, },
-  Todo = { fg = M.theme.foreground, },
-  Type = { fg = M.palette.grey, },
-  Typedef = { fg = M.theme.foreground, },
-  Error = { fg = M.palette.grey, bg = M.palette.red_nvim, },
+  -- Syntax: names
+  Function = { fg = t.name },
+  Tag = { fg = t.name },
+  Todo = { fg = t.name },
 
-  -- TreeSitter
-  TSAnnotation = { fg = M.theme.foreground, },
-  TSAttribute = { fg = M.theme.foreground, },
-  TSBoolean = { fg = M.theme.foreground, },
-  TSCharacter = { fg = M.theme.foreground, },
-  TSCharacterSpecial = { fg = M.theme.foreground, },
-  TSComment = { fg = M.theme.foreground, },
-  TSConditional = { fg = M.theme.foreground, },
-  TSConstant = { fg = M.theme.foreground, },
-  TSConstBuiltin = { fg = M.theme.foreground, },
-  TSConstMacro = { fg = M.theme.foreground, },
-  TSConstructor = { fg = M.theme.foreground, },
-  TSDebug = { fg = M.theme.foreground, },
-  TSDefine = { fg = M.theme.foreground, },
-  TSError = { fg = M.theme.foreground, },
-  TSException = { fg = M.theme.foreground, },
-  TSField = { fg = M.theme.foreground, },
-  TSFloat = { fg = M.theme.foreground, },
-  TSFunction = { fg = M.theme.foreground, },
-  TSFuncBuiltin = { fg = M.theme.foreground, },
-  TSFuncMacro = { fg = M.theme.foreground, },
-  TSInclude = { fg = M.theme.foreground, },
-  TSKeyword = { fg = M.theme.foreground, },
-  TSKeywordFunction = { fg = M.theme.foreground, },
-  TSKeywordOperator = { fg = M.theme.foreground, },
-  TSKeywordReturn = { fg = M.theme.foreground, },
-  TSLabel = { fg = M.theme.foreground, },
-  TSMethod = { fg = M.theme.foreground, },
-  TSNamespace = { fg = M.theme.foreground, },
-  TSNone = { fg = M.theme.foreground, },
-  TSNumber = { fg = M.theme.foreground, },
-  TSOperator = { fg = M.theme.foreground, },
-  TSParameter = { fg = M.theme.foreground, },
-  TSParameterReference = { fg = M.theme.foreground, },
-  TSPreProc = { fg = M.theme.foreground, },
-  TSProperty = { fg = M.theme.foreground, },
-  TSPunctDelimiter = { fg = M.theme.foreground, },
-  TSPunctBracket = { fg = M.theme.foreground, },
-  TSPunctSpecial = { fg = M.theme.foreground, },
-  TSRepeat = { fg = M.theme.foreground, },
-  TSStorageClass = { fg = M.theme.foreground, },
-  TSString = { fg = M.theme.foreground, },
-  TSStringRegex = { fg = M.theme.foreground, },
-  TSStringEscape = { fg = M.theme.foreground, },
-  TSStringSpecial = { fg = M.theme.foreground, },
-  TSSymbol = { fg = M.theme.foreground, },
-  TSTag = { fg = M.theme.foreground, },
-  TSTagAttribute = { fg = M.theme.foreground, },
-  TSTagDelimiter = { fg = M.theme.foreground, },
-  TSText = { fg = M.theme.foreground, },
-  -- TSStrong = { em = 'bold' },
-  -- TSEmphasis = { em = 'italic' },
-  -- TSUnderline = { em = 'underline' },
-  -- TSStrike = { em = 'strikethrough' },
-  TSTitle = { fg = M.theme.foreground, },
-  TSLiteral = { fg = M.theme.foreground, },
-  TSURI = { fg = M.theme.foreground, },
-  TSMath = { fg = M.theme.foreground, },
-  TSTextReference = { fg = M.theme.foreground, },
-  TSEnvironment = { fg = M.theme.foreground, },
-  TSEnvironmentName = { fg = M.theme.foreground, },
-  TSNote = { fg = M.theme.foreground, },
-  TSWarning = { fg = M.theme.foreground, },
-  TSDanger = { fg = M.theme.foreground, },
-  TSTodo = { fg = M.theme.foreground, },
-  TSType = { fg = M.theme.foreground, },
-  TSTypeBuiltin = { fg = M.theme.foreground, },
-  TSTypeQualifier = { fg = M.theme.foreground, },
-  TSTypeDefinition = { fg = M.theme.foreground, },
-  TSVariable = { fg = M.theme.foreground, },
-  TSVariableBuiltin = { fg = M.theme.foreground, },
+  -- Syntax: values and data
+  Identifier = { fg = t.text },
+  Constant = { fg = t.text },
+  String = { fg = t.literal },
+  Character = { fg = t.literal },
+  Number = { fg = t.literal },
+  Float = { fg = t.literal },
+  Boolean = { fg = t.literal },
+
+  -- Syntax: scaffolding
+  -- Vim's regex syntax uses these three for `int`, `struct` and `typedef`;
+  -- user-defined types arrive as @type (treesitter and LSP)
+  Type = { fg = t.syntax },
+  Structure = { fg = t.syntax },
+  Typedef = { fg = t.syntax },
+  Statement = { fg = t.syntax },
+  Keyword = { fg = t.syntax },
+  Conditional = { fg = t.syntax },
+  Repeat = { fg = t.syntax },
+  Label = { fg = t.syntax },
+  StorageClass = { fg = t.syntax },
+  PreProc = { fg = t.syntax },
+  Include = { fg = t.syntax },
+  Define = { fg = t.syntax },
+  Operator = { fg = t.syntax },
+  Delimiter = { fg = t.syntax },
+  Special = { fg = t.syntax },
+  SpecialChar = { fg = t.syntax },
+  Comment = { fg = t.faint },
+  Error = { fg = t.error },
+
+  -- Regex syntax groups whose default link is wrong for this system
+  cConstant = { fg = t.literal }, -- NULL, EXIT_FAILURE
+  javaScriptBraces = { fg = t.syntax },
+  javaScriptFunction = { fg = t.syntax },
+
+  -- Treesitter: only the captures whose default link is wrong for this system.
+  -- LSP semantic tokens link to these.
+  ["@variable"] = { fg = t.text },
+  ["@variable.builtin"] = { fg = t.text },
+  ["@variable.parameter"] = { fg = t.text },
+  ["@variable.parameter.builtin"] = { fg = t.text },
+  ["@variable.member"] = { fg = t.field },
+  ["@property"] = { fg = t.field },
+  ["@attribute"] = { fg = t.field },
+  ["@attribute.builtin"] = { fg = t.field },
+  ["@module"] = { fg = t.field },
+  ["@module.builtin"] = { fg = t.field },
+  ["@constant.builtin"] = { fg = t.literal },
+  ["@type"] = { fg = t.name },
+  ["@type.definition"] = { fg = t.name },
+  ["@type.builtin"] = { fg = t.syntax },
+  ["@function.builtin"] = { fg = t.name },
+  ["@constructor"] = { fg = t.name },
+  ["@constructor.lua"] = { fg = t.syntax }, -- table braces
+  ["@string.escape"] = { fg = t.syntax },
+  ["@punctuation"] = { fg = t.syntax },
+  ["@punctuation.special"] = { fg = t.syntax },
+  ["@tag"] = { fg = t.name },
+  ["@tag.builtin"] = { fg = t.name },
+  ["@tag.attribute"] = { fg = t.field },
+  ["@tag.delimiter"] = { fg = t.syntax },
+
+  ["@markup.heading"] = { fg = t.name, bold = true },
+  ["@markup.link"] = { fg = t.literal },
+  ["@markup.link.label"] = { fg = t.text, underline = true },
+  ["@markup.link.url"] = { fg = t.syntax, underline = true },
+  ["@markup.raw"] = { fg = t.literal },
+  ["@markup.quote"] = { fg = t.literal },
+  ["@markup.list"] = { fg = t.syntax },
+
+  ["@comment.error"] = { fg = t.error },
+  ["@comment.warning"] = { fg = t.warn },
+  ["@comment.note"] = { fg = t.literal },
+  ["@comment.todo"] = { fg = t.name },
+
+  -- LSP
+  -- cleared so syntax highlighting can tell NULL apart from user-defined macros
+  ["@lsp.type.macro"] = {},
+  ["@lsp.typemod.macro.declaration"] = { fg = t.name },
+  LspReferenceText = { bg = t.surface },
+  LspReferenceRead = { bg = t.surface },
+  LspReferenceWrite = { bg = t.surface },
+  LspInlayHint = { fg = t.faint },
+  LspCodeLens = { fg = t.faint },
+  LspSignatureActiveParameter = { fg = t.name, bg = t.line },
 
   -- Diff
-  DiffAdd = { fg = M.theme.foreground, },
-  DiffAdded = { fg = M.theme.foreground, },
+  Added = { fg = t.add },
+  Removed = { fg = t.remove },
+  Changed = { fg = t.modified },
+  DiffAdd = { bg = t.add_bg },
+  DiffDelete = { fg = t.remove, bg = t.remove_bg },
+  DiffChange = { bg = t.surface },
+  DiffText = { fg = t.name, bg = t.line },
 
-  DiffDelete = { fg = M.theme.foreground, },
-  DiffRemoved = { fg = M.theme.foreground, },
+  -- Diagnostics (Sign and Floating variants link to these)
+  DiagnosticOk = { fg = t.success },
+  DiagnosticHint = { fg = t.hint },
+  DiagnosticInfo = { fg = t.info },
+  DiagnosticWarn = { fg = t.warn },
+  DiagnosticError = { fg = t.error },
+  DiagnosticUnderlineOk = { underline = true, sp = t.success },
+  DiagnosticUnderlineHint = { underline = true, sp = t.hint },
+  DiagnosticUnderlineInfo = { underline = true, sp = t.info },
+  DiagnosticUnderlineWarn = { underline = true, sp = t.warn },
+  DiagnosticUnderlineError = { underline = true, sp = t.error },
+  DiagnosticDeprecated = { strikethrough = true, sp = t.syntax },
+  DiagnosticUnnecessary = { fg = t.faint },
 
-  DiffChange = { fg = M.theme.foreground, },
-  DiffText = { fg = M.theme.foreground, },
-
-  DiffLine = { fg = M.theme.foreground, },
-
-  -- Telescope
-  TelescopeSelectionCaret = { fg = M.theme.foreground, },
-  TelescopeSelection = { fg = M.theme.foreground, },
-  TelescopeMatching = { fg = M.theme.foreground, },
-
-  -- NvimTree
-  NvimTreeFolderIcon = { fg = M.theme.foreground, },
-
-  -- Netrw
-  netrwMarkFile = { fg = M.theme.foreground, },
-
-  -- Diagnostics
-  DiagnosticOk = { fg = M.theme.success, },
-  DiagnosticHint = { fg = M.theme.hint, },
-  DiagnosticInfo = { fg = M.theme.info, },
-  DiagnosticWarn = { fg = M.theme.warn, },
-  DiagnosticError = { fg = M.theme.error, },
-
-  DiagnosticSignOk = { fg = M.theme.success, },
-  DiagnosticSignHint = { fg = M.theme.hint, },
-  DiagnosticSignInfo = { fg = M.theme.info, },
-  DiagnosticSignWarn = { fg = M.theme.warn, },
-  DiagnosticSignError = { fg = M.theme.error, },
-
-  DiagnosticFloatingOk = { fg = M.theme.success, },
-  DiagnosticFloatingHint = { fg = M.theme.hint, },
-  DiagnosticFloatingInfo = { fg = M.theme.info, },
-  DiagnosticFloatingWarn = { fg = M.theme.warn, },
-  DiagnosticFloatingError = { fg = M.theme.error, },
-
-  DiagnosticUnderlineOk = { fg = M.theme.success, },
-  DiagnosticUnderlineHint = { fg = M.theme.hint, },
-  DiagnosticUnderlineInfo = { fg = M.theme.info, },
-  DiagnosticUnderlineWarn = { fg = M.theme.warn, },
-  DiagnosticUnderlineError = { fg = M.theme.error, },
-
-  DiagnosticVirtualTextOk = { fg = M.theme.foreground, },
-  DiagnosticVirtualTextHint = { fg = M.theme.foreground, },
-  DiagnosticVirtualTextInfo = { fg = M.theme.foreground, },
-  DiagnosticVirtualTextWarn = { fg = M.theme.foreground, },
-  DiagnosticVirtualTextError = { fg = M.theme.foreground, },
-
-  -- Git
-  Added = { fg = M.theme.foreground, },
-  Removed = { fg = M.theme.foreground, },
+  -- Gitsigns
+  GitSignsAdd = { fg = t.add },
+  GitSignsChange = { fg = t.modified },
+  GitSignsDelete = { fg = t.remove },
+  GitSignsCurrentLineBlame = { fg = t.faint },
 
   -- NeoTree
-  NeoTreeGitAdded = { fg = M.palette.green, bg = M.palette.none, },
-  NeoTreeGitModified = { fg = M.palette.orange, bg = M.palette.none, },
-  NeoTreeGitConflict = { fg = M.palette.red, bg = M.palette.none, },
-  NeoTreeGitDeleted = { fg = M.palette.red, bg = M.palette.none, },
-  NeoTreeGitStaged = { fg = M.palette.green, bg = M.palette.none, },
-  NeoTreeGitUnstaged = { fg = M.palette.red, bg = M.palette.none, },
-  NeoTreeGitUntracked = { fg = M.palette.red, bg = M.palette.none, },
-  NeoTreeGitRenamed = { fg = M.palette.red, bg = M.palette.none, },
-  NeoTreeModified = { fg = M.palette.black, bg = M.palette.none, },
+  -- TitleBar needs both fg and bg, otherwise neo-tree derives it from FloatBorder
+  NeoTreeTitleBar = { fg = t.name, bg = t.surface },
+  NeoTreeFloatTitle = { fg = t.literal, bg = t.background },
+  NeoTreeRootName = { fg = t.name },
+  NeoTreeDirectoryIcon = { fg = t.syntax },
+  NeoTreeFileName = { fg = t.text },
+  NeoTreeFileNameOpened = { fg = t.name },
+  NeoTreeCursorLine = { bg = t.surface },
+  NeoTreeDimText = { fg = t.faint },
+  NeoTreeMessage = { fg = t.faint },
+  NeoTreeDotfile = { fg = t.faint },
+  NeoTreeFadeText1 = { fg = t.faint },
+  NeoTreeFadeText2 = { fg = t.line },
+  NeoTreeIndentMarker = { fg = t.line },
+  NeoTreeExpander = { fg = t.faint },
+  NeoTreeFileStats = { fg = t.faint },
+  NeoTreeFileStatsHeader = { fg = t.syntax },
+  NeoTreeTabActive = { fg = t.name, bg = t.surface },
+  NeoTreeTabInactive = { fg = t.syntax, bg = t.background },
+  NeoTreeTabSeparatorActive = { fg = t.surface, bg = t.surface },
+  NeoTreeTabSeparatorInactive = { fg = t.background, bg = t.background },
+  NeoTreeModified = { fg = t.modified },
+  NeoTreeGitAdded = { fg = t.add },
+  NeoTreeGitStaged = { fg = t.add },
+  NeoTreeGitModified = { fg = t.modified },
+  NeoTreeGitRenamed = { fg = t.modified },
+  NeoTreeGitUnstaged = { fg = t.modified },
+  NeoTreeGitUntracked = { fg = t.syntax },
+  NeoTreeGitDeleted = { fg = t.remove },
+  NeoTreeGitConflict = { fg = t.remove },
 
+  -- Telescope
+  TelescopeBorder = { fg = t.line },
+  TelescopeTitle = { fg = t.literal },
+  TelescopeSelection = { fg = t.name, bg = t.line },
+  TelescopeSelectionCaret = { fg = t.name, bg = t.line },
+  TelescopeMatching = { fg = t.name, underline = true },
+  TelescopePromptPrefix = { fg = t.syntax },
+  TelescopePromptCounter = { fg = t.faint },
+
+  -- Completion
+  CmpItemAbbr = { fg = t.text },
+  CmpItemAbbrDeprecated = { fg = t.faint, strikethrough = true },
+  CmpItemAbbrMatch = { fg = t.name, underline = true },
+  CmpItemAbbrMatchFuzzy = { fg = t.name, underline = true },
+  CmpItemKind = { fg = t.syntax },
+  CmpItemMenu = { fg = t.faint },
+
+  -- Neotest
+  NeotestPassed = { fg = t.success },
+  NeotestFailed = { fg = t.error },
+  NeotestRunning = { fg = t.warn },
+  NeotestWatching = { fg = t.warn },
+  NeotestSkipped = { fg = t.syntax },
+  NeotestAdapterName = { fg = t.name },
+  NeotestDir = { fg = t.field },
+  NeotestFile = { fg = t.field },
+  NeotestNamespace = { fg = t.field },
+  NeotestMarked = { fg = t.name },
+  NeotestTarget = { fg = t.name },
+  NeotestWinSelect = { fg = t.name },
+  NeotestIndent = { fg = t.line },
+  NeotestExpandMarker = { fg = t.line },
+
+  -- Debugger
+  DapBreakpoint = { fg = t.error },
+  DapBreakpointCondition = { fg = t.warn },
+  DapBreakpointRejected = { fg = t.syntax },
+  DapLogPoint = { fg = t.literal },
+  DapStopped = { fg = t.success },
+}
+
+-- Notifications: border stays quiet, icon and title carry the state
+for level, color in pairs({
+  ERROR = t.error,
+  WARN = t.warn,
+  INFO = t.literal,
+  DEBUG = t.syntax,
+  TRACE = t.syntax,
+}) do
+  M.highlight_groups["Notify" .. level .. "Border"] = { fg = t.line }
+  M.highlight_groups["Notify" .. level .. "Icon"] = { fg = color }
+  M.highlight_groups["Notify" .. level .. "Title"] = { fg = color }
+end
+
+local lualine_mode = {
+  a = { fg = t.background, bg = t.text },
+  b = { fg = t.literal, bg = t.background },
+  c = { fg = t.literal, bg = t.background },
 }
 
 M.lualine = {
   theme = {
-    normal = {
-      a = { bg = M.palette.grey, fg = M.palette.black, gui = "bold" },
-      b = { bg = M.palette.black, fg = M.palette.grey, },
-      c = { bg = M.palette.black, fg = M.palette.grey, }
-    },
-    insert = {
-      a = { bg = M.palette.grey, fg = M.palette.black, gui = "bold" },
-      b = { bg = M.palette.black, fg = M.palette.grey, },
-      c = { bg = M.palette.black, fg = M.palette.grey, }
-    },
-    visual = {
-      a = { bg = M.palette.grey, fg = M.palette.black, gui = "bold" },
-      b = { bg = M.palette.black, fg = M.palette.grey, },
-      c = { bg = M.palette.black, fg = M.palette.grey, }
-    },
-    replace = {
-      a = { bg = M.palette.grey, fg = M.palette.black, gui = "bold" },
-      b = { bg = M.palette.black, fg = M.palette.grey, },
-      c = { bg = M.palette.black, fg = M.palette.grey, }
-    },
-    command = {
-      a = { bg = M.palette.grey, fg = M.palette.black, gui = "bold" },
-      b = { bg = M.palette.black, fg = M.palette.grey, },
-      c = { bg = M.palette.black, fg = M.palette.grey, }
-    },
+    normal = lualine_mode,
+    insert = lualine_mode,
+    visual = lualine_mode,
+    replace = lualine_mode,
+    command = lualine_mode,
     inactive = {
-      a = { bg = M.palette.grey, fg = M.palette.black, gui = "bold" },
-      b = { bg = M.palette.black, fg = M.palette.grey, },
-      c = { bg = M.palette.black, fg = M.palette.grey, }
+      a = { fg = t.syntax, bg = t.background },
+      b = { fg = t.syntax, bg = t.background },
+      c = { fg = t.syntax, bg = t.background },
     },
   },
   components = {
-    lualine_a = { "mode", },
+    lualine_a = { "mode" },
     lualine_b = {
       { "branch", icon = " " },
       {
         "diff",
         colored = true,
         diff_color = {
-          added = { fg = M.palette.green, bg = M.palette.black, },
-          modified = { fg = M.palette.green, bg = M.palette.black, },
-          deleted = { fg = M.palette.red, bg = M.palette.black, },
+          added = { fg = t.add, bg = t.background },
+          modified = { fg = t.modified, bg = t.background },
+          removed = { fg = t.remove, bg = t.background },
         },
       },
       {
         "diagnostics",
         diagnostics_color = {
-          error = { fg = M.theme.error, bg = M.palette.black, },
-          warn = { fg = M.theme.warn, bg = M.palette.black, },
-          info = { fg = M.theme.info, bg = M.palette.black, },
-          hint = { fg = M.theme.hint, bg = M.palette.black, },
+          error = { fg = t.error, bg = t.background },
+          warn = { fg = t.warn, bg = t.background },
+          info = { fg = t.info, bg = t.background },
+          hint = { fg = t.hint, bg = t.background },
         },
       },
     },
-    lualine_c = { "navic", },
+    lualine_c = { "navic" },
     lualine_x = { "encoding", "fileformat", "filetype" },
     lualine_y = {},
     lualine_z = { "location" },
+  },
+  winbar = {
+    lualine_z = { { "filename", path = 1, color = { fg = t.name, bg = t.surface } } },
+  },
+  inactive_winbar = {
+    lualine_z = { { "filename", path = 1, color = { fg = t.syntax, bg = p.none } } },
   },
 }
 
